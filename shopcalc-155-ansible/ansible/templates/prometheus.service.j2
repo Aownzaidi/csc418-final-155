@@ -1,0 +1,15 @@
+[Unit]
+Description=Prometheus
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=prometheus
+ExecStart={{ prometheus_dir }}/prometheus \
+  --config.file=/etc/prometheus/prometheus.yml \
+  --storage.tsdb.path=/var/lib/prometheus \
+  --storage.tsdb.retention.time=7d
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
