@@ -13,7 +13,7 @@ pipeline {
     environment {
         APP    = 'shopcalc-155'
         PORT   = '8155'
-        REG_NO = 'SP23_BSE_155'
+        REG_NO = 'SP23-BSE-155'
     }
 
     stages {
